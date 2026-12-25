@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Heading: app name + theme toggle -->
+  <header class="heading">
+    <h1>Music Player</h1>
+    <button id="theme-toggle" class="btn" type="button">Dark mode</button>
+  </header>
+
+  <!-- Container: the three main sections -->
+  <main class="container">
+
+    <!-- All songs -->
+    <section class="panel all-songs" aria-labelledby="songs-title">
+      <h2 id="songs-title">All Songs</h2>
+
+      <label for="genre-filter">Filter by genre</label>
+      <select id="genre-filter"></select>
+
+      <label for="song-search">Search songs</label>
+      <input id="song-search" type="search" placeholder="Song or artist">
+
+      <ul id="song-list" class="list"></ul>
+    </section>
+
+    <!-- Song card -->
+    <section class="panel song-card" aria-label="Now playing">
+      <img id="song-img" src="images/cover1.svg" alt="">
+      <h2 id="song-name"></h2>
+      <p id="song-artist"></p>
+
+      <audio id="audio" controls></audio>
+
+      <div class="controls">
+        <button id="prev-btn" class="btn" type="button">Previous</button>
+        <button id="play-btn" class="btn btn-primary" type="button">Play</button>
+        <button id="next-btn" class="btn" type="button">Next</button>
+      </div>
+
+      <div class="add-row">
+        <select id="playlist-select" aria-label="Choose a playlist"></select>
+        <button id="add-btn" class="btn" type="button">Add to Playlist</button>
+      </div>
+      <p id="message" class="message" role="status"></p>
+    </section>
+
+    <!-- Playlists -->
+    <section class="panel playlists" aria-labelledby="playlists-title">
+      <h2 id="playlists-title">Playlists</h2>
+
+      <form id="playlist-form" class="add-row">
+        <input id="playlist-name" type="text" maxlength="40" placeholder="New playlist name" aria-label="New playlist name">
+        <button class="btn btn-primary" type="submit">Create Playlist</button>
+      </form>
+
+      <label for="playlist-search">Search playlists</label>
+      <input id="playlist-search" type="search" placeholder="Playlist name">
+
+      <h3>All Playlists</h3>
+      <ul id="playlist-list" class="list"></ul>
+
+      <h3 id="current-playlist-title">Current Playlist</h3>
+      <ul id="playlist-songs" class="list"></ul>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
